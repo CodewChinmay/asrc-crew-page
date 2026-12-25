@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ASRC Crew</title>
+    <meta
+      name="description"
+      content="ASRC Crew: BCA classmates from Amravati, building things together."
+    />
+    <!-- Favicons: keep these files in the same folder as index.html -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Figtree:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d2433;
+        --soft: #596275;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #f5f6f8;
+        color: var(--ink);
+        font:
+          400 16px/1.6 Figtree,
+          system-ui,
+          sans-serif;
+        padding: 20px;
+      }
+      h1,
+      h2 {
+        font-family: Sora, system-ui, sans-serif;
+        line-height: 1.15;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+      }
+      p {
+        color: var(--soft);
+      }
+      .bento {
+        max-width: 1040px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 14px;
+      }
+      .tile {
+        background: #fff;
+        border: 1px solid #e4e7ee;
+        border-radius: 20px;
+        padding: 26px;
+        grid-column: span 3;
+      }
+      .hero {
+        grid-column: span 4;
+        background: #dbe8ff;
+        min-height: 280px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 8vw, 5rem);
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      .side {
+        grid-column: span 2;
+        background: #ffefb8;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .wide {
+        grid-column: span 6;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+      button {
+        font:
+          600 15px Figtree,
+          sans-serif;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid #cfd4de;
+        border-radius: 99px;
+        padding: 8px 18px;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: #fff;
+      }
+      a {
+        color: #2450c7;
+        font-weight: 600;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #2450c7;
+        outline-offset: 3px;
+      }
+      .project {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        border-top: 1px solid #e4e7ee;
+      }
+      .learn {
+        background: #d9f2e4;
+      }
+      .contact {
+        background: #ffe1e6;
+      }
+      @media (max-width: 720px) {
+        .tile {
+          grid-column: span 6;
+        }
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      .bar {
+        position: sticky;
+        top: 12px;
+        z-index: 5;
+        max-width: 720px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px;
+        background: #ffffffd9;
+        backdrop-filter: blur(12px);
+        border: 1px solid #e4e7ee;
+        border-radius: 99px;
+        box-shadow: 0 10px 30px #1d24331a;
+      }
+      .bar a {
+        text-decoration: none;
+        color: var(--ink);
+        border-radius: 99px;
+        padding: 8px 14px;
+        white-space: nowrap;
+      }
+      .bar .logo {
+        display: flex;
+        flex: none;
+        padding: 0;
+        transition: transform 0.3s;
+      }
+      .logo img {
+        display: block;
+        border-radius: 50%;
+      }
+      .logo:hover {
+        transform: rotate(-8deg);
+      }
+      .links {
+        position: relative;
+        display: flex;
+        overflow-x: auto;
+      }
+      .links a {
+        position: relative;
+        transition: color 0.3s;
+      }
+      .links a.on {
+        color: #fff;
+      }
+      .glide {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        background: var(--ink);
+        border-radius: 99px;
+        transition:
+          left 0.35s,
+          width 0.35s;
+      }
+      .bar .hi {
+        background: #ffefb8;
+      }
+      @media (max-width: 560px) {
+        .bar .logo,
+        .bar .hi {
+          display: none;
+        }
+        .bar {
+          justify-content: center;
+        }
+        .links a {
+          padding: 8px 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .glide,
+        .logo,
+        .links a {
+          transition: none;
+        }
+      }
+      @property --p {
+        syntax: "<percentage>";
+        inherits: false;
+        initial-value: 0%;
+      }
+      #crew {
+        text-align: center;
+      }
+      #crew .tabs {
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+        min-height: 130px;
+      }
+      #crew .avatar {
+        width: 76px;
+        height: 76px;
+        padding: 4px;
+        border: 0;
+        border-radius: 50%;
+        background: #e4e7ee;
+        transition:
+          width 0.3s,
+          height 0.3s;
+      }
+      #crew .avatar[aria-pressed="true"] {
+        width: 124px;
+        height: 124px;
+        background: conic-gradient(var(--ink) var(--p), #e4e7ee 0);
+        animation: ring 5s linear forwards;
+      }
+      .avatar span {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        background: #dbe8ff;
+        font-size: 1.3rem;
+      }
+      .avatar img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      @keyframes ring {
+        to {
+          --p: 100%;
+        }
+      }
+      #person {
+        min-height: 230px;
+      }
+      #person p {
+        max-width: 60ch;
+        margin: auto;
+      }
+      .social,
+      .controls {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .social a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border: 1px solid #cfd4de;
+        border-radius: 99px;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .social a[aria-disabled="true"] {
+        opacity: 0.45;
+      }
+      .social svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #crew.paused .avatar,
+      #crew:has(:focus-visible) .avatar {
+        animation-play-state: paused;
+      }
+      @media (hover: hover) {
+        #crew:hover .avatar {
+          animation-play-state: paused;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #crew .avatar[aria-pressed="true"] {
+          animation: none;
+          background: var(--ink);
+        }
+        #pause {
+          display: none;
+        }
+      }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 360px;
+}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, #000c, #0006 45%, #0000 80%);
+}
+.hero h1,
+.hero p {
+  color: #fff;
+  text-shadow: 0 2px 12px #0008;
+}
+
+    </style>
+  </head>
+  <body>
+    <nav class="bar">
+      <a class="logo" href="#home" aria-label="ASRC Crew home"
+        ><img src="./asrc-logo-black.svg" alt="" width="50" height="50"
+      /></a>
+      <div class="links">
+        <span class="glide"></span><a href="#home">Home</a><a href="#crew">Crew</a
+        ><a href="#work">Projects</a><a href="#journey">Journey</a>
+      </div>
+      <a class="hi" href="mailto:hello@asrccrew.in">Say hi</a>
+    </nav>
+    <main class="bento">
+      <section class="tile hero" id="home">
+        <img src="./group.jpeg" class="hero-image" alt=""/>
+        <h1>ASRC Crew</h1>
+        <p>BCA classmates from Amravati, still building things together.</p>
+      </section>
+      <section class="tile side">
+        <h2>Got an idea?</h2>
+        <p>We like small websites, apps and experiments.</p>
+        <a href="mailto:hello@asrccrew.in">Email the crew</a>
+      </section>
+      <section class="tile wide" id="crew">
+        <h2>Meet the crew</h2>
+        <div class="tabs" id="tabs"></div>
+        <div id="person"></div>
+        <div class="controls">
+          <button type="button" id="prev">Previous</button
+          ><button type="button" id="pause">Pause</button
+          ><button type="button" id="next">Next</button>
+        </div>
+      </section>
+      <section class="tile wide" id="work"><h2>Our projects</h2></section>
+      <section class="tile" id="journey">
+        <h2>Our journey</h2>
+        <div class="project">
+          <div>
+            <strong>BCA days</strong>
+            <p>We met in the same college in Amravati.</p>
+          </div>
+        </div>
+        <div class="project">
+          <div>
+            <strong>Our own domain</strong>
+            <p>We bought asrccrew.in for our work.</p>
+          </div>
+        </div>
+        <div class="project">
+          <div>
+            <strong>Next chapter</strong>
+            <p>New paths, including MCA and jobs.</p>
+          </div>
+        </div>
+      </section>
+      <section class="tile">
+        <h2>What we do</h2>
+        <div class="project">
+          <div>
+            <strong>Websites</strong>
+            <p>Portfolios, landing pages and small business sites.</p>
+          </div>
+        </div>
+        <div class="project">
+          <div>
+            <strong>Web apps</strong>
+            <p>Tools built to solve everyday problems.</p>
+          </div>
+        </div>
+        <div class="project">
+          <div>
+            <strong>Cloud experiments</strong>
+            <p>Trying out Linux servers, AWS and deployments.</p>
+          </div>
+        </div>
+      </section>
+      <section class="tile wide">
+        <h2>Notes from the crew</h2>
+        <div class="project">
+          <div>
+            <strong>Interview notes</strong>
+            <p>Questions we were asked and what helped.</p>
+          </div>
+        </div>
+        <div class="project">
+          <div>
+            <strong>Study notes</strong>
+            <p>Short summaries from college subjects.</p>
+          </div>
+        </div>
+      </section>
+      <section class="tile learn">
+        <h2>Our toolbox</h2>
+        <p>React, Next.js, Tailwind CSS, Linux, AWS and DevOps.</p>
+      </section>
+      <section class="tile contact">
+        <h2>Our story</h2>
+        <p>
+          One college for BCA, then new paths. This site is where we keep in touch through
+          our work.
+        </p>
+      </section>
+    </main>
+    <script>
+      // Edit these two lists with your real details.
+      // Put photos in an "images" folder and paste each link between the quotes.
+      const members = [
+        {
+          name: "Chinmay Ingale",
+          photo: "./chinmay/chinmay-ingale.jpeg",
+          portfolio: "https://chinmay.asrccrew.in",
+          linkedin: "https://www.linkedin.com/in/chinmay-ingale-2ab424329/",
+          resume: "./chinmay/Chinmay-Ingale-AWS.pdf",
+          bio: "BCA Graduate and Software Developer. Experienced in building and deploying web applications using React, Next.js, Tailwind CSS, Node.js, Express.js, MySQL and PostgreSQL. Currently pursuing Advanced Certification in Cloud Computing and DevOps with AWS. Interested in Cloud Engineering, DevOps, Linux and scalable infrastructure.",
+        },
+        {
+          name: "Akshay Satpute",
+          photo: "./akshay/akshay-satpute.jpg",
+          portfolio: "",
+          linkedin: "",
+          resume: "",
+          bio: "MCA Student.",
+        },
+        {
+          name: "Radhika Chaudhari",
+          photo: "./radhika/radhika-chaudhari.jpg",
+          portfolio: "",
+          linkedin: "",
+          resume: "",
+          bio: "MCA Student.",
+        },
+        {
+          name: "Shreyash Pohokar",
+          photo: "./shreyash/shreyash-pohokar.jpg",
+          portfolio: "",
+          linkedin: "",
+          resume: "",
+          bio: "MCA Student.",
+        },
+      ];
+      const projects = [
+        ["Project one", "One line about what it does.", "https://github.com/"],
+        ["Project two", "A college project or experiment.", "https://github.com/"],
+      ];
+      // Crew showcase: moves to the next person when the photo ring fills up
+      const tabs = document.getElementById("tabs");
+      const crew = document.getElementById("crew");
+      const icons = {
+        portfolio:
+          '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',
+        linkedin:
+          '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v6M8 7.5v.1M12 17v-6M12 13.5c0-3 5-3.500 5 0V17"/>',
+        resume: '<path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7"/>',
+      };
+      let index = 0;
+      function show(i) {
+        index = (i + members.length) % members.length;
+        const m = members[index];
+        const linksHtml = Object.entries(icons)
+          .map(([key, path]) => {
+            const label =
+              key === "linkedin" ? "LinkedIn" : key[0].toUpperCase() + key.slice(1);
+            const href = m[key]
+              ? `href="${m[key]}" target="_blank" rel="noopener"`
+              : 'aria-disabled="true"';
+            return `<a ${href}><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>${label}</a>`;
+          })
+          .join("");
+        document.getElementById("person").innerHTML =
+          `<h2>${m.name}</h2><p>${m.bio}</p><div class="social">${linksHtml}</div>`;
+        [...tabs.children].forEach((b, n) => b.setAttribute("aria-pressed", n === index));
+      }
+      members.forEach((m, i) => {
+        const b = document.createElement("button");
+        b.className = "avatar";
+        b.setAttribute("aria-label", m.name);
+        const initials = m.name
+          .split(" ")
+          .map((word) => word[0])
+          .join("");
+        b.innerHTML = `<span>${initials}<img src="${m.photo}" alt="" onerror="this.remove()"></span>`;
+        b.onclick = () => show(i);
+        tabs.append(b);
+      });
+      tabs.addEventListener("animationend", () => show(index + 1));
+      document.getElementById("prev").onclick = () => show(index - 1);
+      document.getElementById("next").onclick = () => show(index + 1);
+      document.getElementById("pause").onclick = (e) => {
+        const paused = crew.classList.toggle("paused");
+        e.target.textContent = paused ? "Play" : "Pause";
+      };
+      show(0);
+      document
+        .getElementById("work")
+        .insertAdjacentHTML(
+          "beforeend",
+          projects
+            .map(
+              ([t, d, url]) =>
+                `<div class="project"><div><strong>${t}</strong><p>${d}</p></div><a href="${url}">View code</a></div>`,
+            )
+            .join(""),
+        );
+      // Navbar: the highlight follows the section on screen
+      const links = [...document.querySelectorAll(".links a")];
+      const glide = document.querySelector(".glide");
+      let current;
+      function mark(a) {
+        current = a;
+        links.forEach((l) => l.classList.toggle("on", l === a));
+        glide.style.left = a.offsetLeft + "px";
+        glide.style.width = a.offsetWidth + "px";
+      }
+      function spy() {
+        const passed = links.filter(
+          (a) => document.querySelector(a.hash).getBoundingClientRect().top <= 130,
+        );
+        mark(passed.pop() || links[0]);
+      }
+      links.forEach((a) => a.addEventListener("click", () => mark(a)));
+      addEventListener("scroll", spy, { passive: true });
+      addEventListener("resize", () => mark(current));
+      document.fonts.ready.then(spy);
+      spy();
+    </script>
+  </body>
+</html>
